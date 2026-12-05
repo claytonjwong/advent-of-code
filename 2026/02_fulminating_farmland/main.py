@@ -74,16 +74,19 @@ for input in inputs:
 # we start on a red, it would be sense to go to red first, right?
 # ok let's sort by 'roygbv'
 
-# for input in ['vrvbvg', 'groovyyoyo', 'roygbvroygbvroygbv']:
-#     cnt = Counter(input)
-#     order = 'rvogyb'
-#     A = []
-#     for c in order:
-#         A.extend(c * cnt[c])
-#     magic = ''.join(A)
-#     print(f'input: {input}')
-#     print(f'magic: {magic}')
-#     print(f'dist: {distance(magic)}')
+# 8:35am - in hindsight, the optimal order is 'rvbgyo'
+
+from collections import Counter
+
+for input in ['vrvbvg', 'groovyyoyo', 'roygbvroygbvroygbv', 'gbvbgrrrbvvrggrrrrborrbgooboooooborgbbborgbrvoobrovbobbrvobvvbvbvobrbbrrvrobrvrborbbvrrgvvvgrrbvbrbvoobrbbgrvrrbbrrrrobbvbbbbvgbrvrgbrobbvrbbrrrrbrvbrbbrogbbbvrbrvbgrrrgrobrgrrvvbvrbbrobobroobovrrggorbrbobbbrgbvbrrrbrrrvgbrvbggbrbrrorbrbbbbrbbvgrobooborvrbogbrvovbgvvbbbbvbbrrbbbgvbggobrgoobbovbbrrgrvvrroobbgbvbrovbgvvbbrrovbrvrgrrbbroboobbogbrgbobvrrbbrrrrbbrvbogvobbvbgvbborvorborrrrbvrrborbbbgbbvobobobvbvgrrbbgvroogbbovvrvoooogrgrbbgbrbgggbrorbrorrbbovbvbrrbgrbrgobboobgororboorbrvrobvgbrbbvorbgbrrgbgvvrobrrrgbvrrbvogbvoobbvbobvvobgvrbbbobovrbvbgrrbbborrrrgorrrvogrrobrgvrbbobbgbgbrrrrvvggoborrbbrrgbbbrvbbbobrrbgovbgbrgrbrobvorbovbgobrvgbbvorrvobbgvbrrogggrrbggbbbrbobbvorbborrvrgbgbbgobbogbbrrvbrrbrbbogrbvoobrrbbbrorbbbgobrgobogbrgboroogrgorrbbbggbroorrbggbrrorrvbgvrbbbrobbbrbbgrbbvrrgrbbvrborobgrobrovgggrbboorrvrvrrrvoogbobbogrrrorrrbvrboorvgbbrbrboroorrggorovvvobbgorrrbbbgbrbvbrooorbbgrbvooorvbvovo']:
+    A, cnt = [], Counter(input)
+    order = 'rvbgyo'
+    for c in order:
+        A.extend(c * cnt[c])
+    magic = ''.join(A)
+    print(f'input: {input}')
+    print(f'magic: {magic}')
+    print(f'dist: {distance(magic)}')
 
 # 7:54am - now I'm thinking it makes sense to choose the farthest away color next
 # so instead of transitioning from reds to oranges, we would want to go from red
@@ -93,23 +96,21 @@ for input in inputs:
 
 # 8:07am - let's dynamically choose max from what's available
 
-from collections import Counter
-
-for input in ['vrvbvg', 'groovyyoyo', 'roygbvroygbvroygbv', 'gbvbgrrrbvvrggrrrrborrbgooboooooborgbbborgbrvoobrovbobbrvobvvbvbvobrbbrrvrobrvrborbbvrrgvvvgrrbvbrbvoobrbbgrvrrbbrrrrobbvbbbbvgbrvrgbrobbvrbbrrrrbrvbrbbrogbbbvrbrvbgrrrgrobrgrrvvbvrbbrobobroobovrrggorbrbobbbrgbvbrrrbrrrvgbrvbggbrbrrorbrbbbbrbbvgrobooborvrbogbrvovbgvvbbbbvbbrrbbbgvbggobrgoobbovbbrrgrvvrroobbgbvbrovbgvvbbrrovbrvrgrrbbroboobbogbrgbobvrrbbrrrrbbrvbogvobbvbgvbborvorborrrrbvrrborbbbgbbvobobobvbvgrrbbgvroogbbovvrvoooogrgrbbgbrbgggbrorbrorrbbovbvbrrbgrbrgobboobgororboorbrvrobvgbrbbvorbgbrrgbgvvrobrrrgbvrrbvogbvoobbvbobvvobgvrbbbobovrbvbgrrbbborrrrgorrrvogrrobrgvrbbobbgbgbrrrrvvggoborrbbrrgbbbrvbbbobrrbgovbgbrgrbrobvorbovbgobrvgbbvorrvobbgvbrrogggrrbggbbbrbobbvorbborrvrgbgbbgobbogbbrrvbrrbrbbogrbvoobrrbbbrorbbbgobrgobogbrgboroogrgorrbbbggbroorrbggbrrorrvbgvrbbbrobbbrbbgrbbvrrgrbbvrborobgrobrovgggrbboorrvrvrrrvoogbobbogrrrorrrbvrboorvgbbrbrboroorrggorovvvobbgorrrbbbgbrbvbrooorbbgrbvooorvbvovo']:
-    A, cnt = [], Counter(input)
-    c, have = 'r', set([c for c in rainbow])
-    while have:
-        have.remove(c)
-        A.extend(c * cnt[c])
-        dist, next = 0, '?'  # find max distance to next character
-        for it in have:
-            if dist < distance(it):
-                dist = distance(it)
-                next = it
-        c = next
-    magic = ''.join(A)
-    print(f'input: {input}')
-    print(f'magic: {magic}')
-    print(f'dist: {distance(magic)}')
+# for input in ['vrvbvg', 'groovyyoyo', 'roygbvroygbvroygbv', 'gbvbgrrrbvvrggrrrrborrbgooboooooborgbbborgbrvoobrovbobbrvobvvbvbvobrbbrrvrobrvrborbbvrrgvvvgrrbvbrbvoobrbbgrvrrbbrrrrobbvbbbbvgbrvrgbrobbvrbbrrrrbrvbrbbrogbbbvrbrvbgrrrgrobrgrrvvbvrbbrobobroobovrrggorbrbobbbrgbvbrrrbrrrvgbrvbggbrbrrorbrbbbbrbbvgrobooborvrbogbrvovbgvvbbbbvbbrrbbbgvbggobrgoobbovbbrrgrvvrroobbgbvbrovbgvvbbrrovbrvrgrrbbroboobbogbrgbobvrrbbrrrrbbrvbogvobbvbgvbborvorborrrrbvrrborbbbgbbvobobobvbvgrrbbgvroogbbovvrvoooogrgrbbgbrbgggbrorbrorrbbovbvbrrbgrbrgobboobgororboorbrvrobvgbrbbvorbgbrrgbgvvrobrrrgbvrrbvogbvoobbvbobvvobgvrbbbobovrbvbgrrbbborrrrgorrrvogrrobrgvrbbobbgbgbrrrrvvggoborrbbrrgbbbrvbbbobrrbgovbgbrgrbrobvorbovbgobrvgbbvorrvobbgvbrrogggrrbggbbbrbobbvorbborrvrgbgbbgobbogbbrrvbrrbrbbogrbvoobrrbbbrorbbbgobrgobogbrgboroogrgorrbbbggbroorrbggbrrorrvbgvrbbbrobbbrbbgrbbvrrgrbbvrborobgrobrovgggrbboorrvrvrrrvoogbobbogrrrorrrbvrboorvgbbrbrboroorrggorovvvobbgorrrbbbgbrbvbrooorbbgrbvooorvbvovo']:
+#     A, cnt = [], Counter(input)
+#     c, have = 'r', set([c for c in rainbow])
+#     while have:
+#         have.remove(c)
+#         A.extend(c * cnt[c])
+#         dist, next = 0, '?'  # find max distance to next character
+#         for it in have:
+#             if dist < distance(it):
+#                 dist = distance(it)
+#                 next = it
+#         c = next
+#     magic = ''.join(A)
+#     print(f'input: {input}')
+#     print(f'magic: {magic}')
+#     print(f'dist: {distance(magic)}')
 
 # 8:18am - part2 AC
